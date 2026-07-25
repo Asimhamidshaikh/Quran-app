@@ -1,7 +1,7 @@
 /* Main Page Background & Font */
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background-color: #f0f4f1; /* Soft greenish-gray background */
+  background-color: #f0f4f1;
   color: #2d3748;
   max-width: 750px;
   margin: 0 auto;
@@ -13,7 +13,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #0f5132, #1b4332); /* Emerald gradient */
+  background: linear-gradient(135deg, #0f5132, #1b4332);
   color: #ffffff;
   padding: 18px 20px;
   border-radius: 14px;
@@ -45,7 +45,7 @@ select {
   padding: 22px;
   margin: 16px 0;
   border-radius: 14px;
-  border-left: 5px solid #d4af37; /* Accent gold strip on the side */
+  border-left: 5px solid #d4af37;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
@@ -55,7 +55,7 @@ select {
   text-align: right;
   direction: rtl;
   line-height: 2.3;
-  color: #0f5132; /* Deep emerald green */
+  color: #0f5132;
   font-weight: 700;
 }
 
@@ -65,5 +65,13 @@ select {
   color: #4a5568;
   margin-top: 14px;
   line-height: 1.6;
+}
+
+/* Audio Player */
+audio {
+  width: 100%;
+  margin-top: 15px;
+  height: 38px;
+  border-radius: 8px;
 }
 
