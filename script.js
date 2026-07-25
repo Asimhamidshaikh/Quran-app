@@ -1,7 +1,7 @@
 const surahSelect = document.getElementById('surahSelect');
 const quranContainer = document.getElementById('quranContainer');
 
-// 1. Fetch all Surahs
+// 1. Fetch all Surahs for drop-down
 async function getSurahList() {
   const response = await fetch('https://api.alquran.cloud/v1/surah');
   const data = await response.json();
@@ -14,17 +14,21 @@ async function getSurahList() {
   });
 }
 
-// 2. Fetch verses for selected Surah
+// 2. Fetch verses (Arabic + English + Audio)
 async function loadSurah(number) {
   if (!number) return;
   
-  quranContainer.innerHTML = '<p>Loading Surah...</p>';
+  quranContainer.innerHTML = '<p style="text-align:center;">Loading Surah...</p>';
 
-  const response = await fetch(`https://api.alquran.cloud/v1/surah/${number}/editions/quran-uthmani,en.sahih`);
+  // Fetches 3 editions: Uthmani Arabic, Sahih English, and Alafasy Audio
+  const response = await fetch(
+    `https://api.alquran.cloud/v1/surah/${number}/editions/quran-uthmani,en.sahih,ar.alafasy`
+  );
   const data = await response.json();
 
   const arabicAyahs = data.data[0].ayahs;
   const englishAyahs = data.data[1].ayahs;
+  const audioAyahs = data.data[2].ayahs;
 
   quranContainer.innerHTML = '';
 
@@ -34,6 +38,7 @@ async function loadSurah(number) {
     card.innerHTML = `
       <div class="arabic-text">${ayah.text}</div>
       <div class="translation-text">${englishAyahs[index].text}</div>
+      <audio controls controlsList="nodownload" preload="none" src="${audioAyahs[index].audio}"></audio>
     `;
     quranContainer.appendChild(card);
   });
@@ -42,3 +47,4 @@ async function loadSurah(number) {
 surahSelect.addEventListener('change', (e) => loadSurah(e.target.value));
 
 getSurahList();
+
