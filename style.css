@@ -1,49 +1,69 @@
+/* Main Page Background & Font */
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background-color: #f4f6f8;
-  color: #333;
-  max-width: 700px;
+  background-color: #f0f4f1; /* Soft greenish-gray background */
+  color: #2d3748;
+  max-width: 750px;
   margin: 0 auto;
   padding: 15px;
 }
 
+/* Header Styling */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #ffffff;
-  padding: 15px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, #0f5132, #1b4332); /* Emerald gradient */
+  color: #ffffff;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(15, 81, 50, 0.2);
+  margin-bottom: 20px;
 }
 
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #f8f9fa;
+}
+
+/* Dropdown Select Menu */
 select {
-  padding: 8px 12px;
+  padding: 10px 14px;
   font-size: 15px;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #d1e7dd;
+  background-color: #ffffff;
+  color: #0f5132;
+  font-weight: 600;
+  outline: none;
 }
 
+/* Individual Verse Card */
 .ayah-card {
-  background: white;
-  padding: 20px;
-  margin: 15px 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  padding: 22px;
+  margin: 16px 0;
+  border-radius: 14px;
+  border-left: 5px solid #d4af37; /* Accent gold strip on the side */
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
+/* Arabic Text */
 .arabic-text {
-  font-size: 26px;
+  font-size: 28px;
   text-align: right;
   direction: rtl;
-  line-height: 2.2;
-  color: #1b4332;
-  font-weight: bold;
+  line-height: 2.3;
+  color: #0f5132; /* Deep emerald green */
+  font-weight: 700;
 }
 
+/* English Translation */
 .translation-text {
   font-size: 16px;
-  color: #555;
-  margin-top: 12px;
+  color: #4a5568;
+  margin-top: 14px;
+  line-height: 1.6;
 }
 
